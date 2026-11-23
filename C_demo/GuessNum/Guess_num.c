@@ -355,7 +355,7 @@ void vdg_judge_randAndInput(void)
 {
     if(s8g_random_number == s8g_input_num)
     {
-        printf("\x1B[42mrandom_number = %d\x1B[0m\n",s8g_random_number);
+        printf("\x1B[42mrandom_number = %lld\x1B[0m\n",s8g_random_number);
         u1g_create_random_flg = 1;
     }
     else if ( s8g_random_number < s8g_input_num )
