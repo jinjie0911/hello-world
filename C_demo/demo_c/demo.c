@@ -5,13 +5,15 @@
 
 #include "common.h"
 
+/* ↓  -> 循环往右移动   */
 
 #define TABLE_SIZE   (U1)10
 U1 output_view_init[TABLE_SIZE];
 
 
 // 光标移动到指定位置
-void gotoxy(int x, int y) {
+void gotoxy(int x, int y)
+{
     COORD pos;
     pos.X = x;
     pos.Y = y;
@@ -19,8 +21,19 @@ void gotoxy(int x, int y) {
 }
 
 // 无闪烁清屏：光标回左上角，靠后续输出覆盖
-void clear_screen_no_flicker(void) {
+void clear_screen_no_flicker(void)
+{
     gotoxy(0, 0);
+}
+
+/* 隐藏光标 */
+void handle_cursor(void)
+{
+    HANDLE hOutput = GetStdHandle(STD_OUTPUT_HANDLE);
+    CONSOLE_CURSOR_INFO cursor_info;
+    GetConsoleCursorInfo(hOutput, &cursor_info);
+    cursor_info.bVisible = 0;
+    SetConsoleCursorInfo(hOutput, &cursor_info);
 }
 
 
@@ -57,13 +70,8 @@ void vdg_demo(void)
 
 void vdg_demo_main(void)
 {
-    /* 隐藏光标 */
-    HANDLE hOutput = GetStdHandle(STD_OUTPUT_HANDLE);
-    CONSOLE_CURSOR_INFO cursor_info;
-    GetConsoleCursorInfo(hOutput, &cursor_info);
-    cursor_info.bVisible = 0;
-    SetConsoleCursorInfo(hOutput, &cursor_info);
 
+    handle_cursor();
 
     while(1)
     {
@@ -73,3 +81,4 @@ void vdg_demo_main(void)
     }
     return;
 }
+

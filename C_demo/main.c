@@ -11,9 +11,8 @@
 int main(void)
 {
     SetConsoleOutputCP(65001);
-    //vdg_map();
     //vdg_main_func();
-    vdg_demo_main();
+    //vdg_demo_main();
 
     return 0;
 }

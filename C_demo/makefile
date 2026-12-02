@@ -6,8 +6,9 @@ CFLAGS = -g -Wall
 # 2. 自动查找项目中所有包含 .h 文件的目录，并自动生成 -I 参数
 # 这行代码会自动把根目录(.)、GuessNum、demo_c 等全部包含进来
 INCLUDE_DIRS := ./\
-                ./GuessNum\
-                ./demo_c
+                ./demo_c\
+#                ./GuessNum
+
 CFLAGS += $(addprefix -I, $(INCLUDE_DIRS))
 
 # 自动遍历当前目录下所有子目录，过滤掉build、debug、.git等无关目录
