@@ -8,6 +8,9 @@
 
 /* ↓ traffic light */
 #define RAD_LIGHT_COUNTER 30
+#define GREEN_LIGHT_COUNTER 20
+#define YELLOW_LIGHT_COUNTER 20
+
 #define LIGHT_FLICKER_OFF 0
 #define LIGHT_FLICKER_ON 1
 
@@ -30,11 +33,11 @@ U1 u1g_Road_Map_tbl[9][9] =
 U1 u1g_Road_Map_tbl[6][6] = 
 {
    /* 1  2  3  4  5  6*/
-/*1*/{0, 1, 0, 0, 1, 0},
+/*1*/{0, 1, 0, 2, 1, 0},
 /*2*/{1, 1, 0, 0, 1, 1},
-/*3*/{0, 0, 0, 0, 0, 0},
-/*4*/{0, 0, 0, 0, 0, 0},
-/*5*/{1, 1, 0, 0, 1, 1},
+/*3*/{0, 2, 0, 0, 0, 0},
+/*4*/{0, 0, 0, 0, 2, 0},
+/*5*/{1, 1, 2, 0, 1, 1},
 /*6*/{0, 1, 0, 0, 1, 0}
 };
 
@@ -52,23 +55,38 @@ typedef enum Enum_road_type
     Road_type_Five,
 }Road_type;
 
-
+Light_status u1g_light_status;
 
 U1 u1g_Light_flicker_flag;
 U1 u1g_time_counter;
 
 void vdg_init(void)
 {
-    u1g_Light_flicker_flag = LIGHT_FLICKER_OFF;
+    u1g_Light_flicker_flag = LIGHT_FLICKER_OFF;.
+
+    u1g_light_status = Light_RAD;
     u1g_time_counter = RAD_LIGHT_COUNTER;
 }
 
-void vdg_Traffic_On_time(void)
+void vdg_Traffic_calc(void)
 {
     u1g_time_counter--;
     if ( u1g_time_counter <= 4 )
     {
         u1g_Light_flicker_flag = LIGHT_FLICKER_ON;
+    }
+
+    if ( u1g_time_counter == 0 )
+    {
+        u1g_time_counter = RAD_LIGHT_COUNTER;
+    }
+}
+
+void vdg_Flick_Light(void)
+{
+    if( u1g_Light_flicker_flag == LIGHT_FLICKER_ON )
+    {
+        clear_screen_no_flicker();//clear view
     }
 }
 
@@ -102,19 +120,44 @@ void vdg_Road_View_pritf(void)
             {
                 printf(" ");
             }
+            else if (u1g_Road_Map_tbl[i][j] == 2)
+            {
+                if( u1g_light_status == Light_RAD )
+                {
+                    printf(RED,"●",RESET);
+                }
+                else if (u1g_light_status == Light_YELLOW)
+                {
+                    printf(YELLOW,"●",RESET);
+                }
+                else if (u1g_light_status == Light_GREEN)
+                {
+                    printf(GREEN,"●",RESET);
+                }
+                else
+                {
+                    
+                }
+            }
             else
             {
                 //
             }
         }
-        printf("\n");
+        printf(LINE_BREAK);
     }
     return;
 }
 
 
-
 void vdg_traffic_light_main(void)
 {
+    handle_cursor();
+
+    vdg_init();
+    while(1)
+    {
+        //
+    }
     return;
 }
